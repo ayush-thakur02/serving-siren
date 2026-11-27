@@ -1,0 +1,21 @@
+services:
+  tinyserve:
+    build: .
+    image: tinyserve:0.1.0
+    command:
+      - serve
+      - --model
+      - /opt/tinyserve/demo.model
+      - --addr
+      - 0.0.0.0:8080
+    ports:
+      - "8080:8080"
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

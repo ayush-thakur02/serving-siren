@@ -1,0 +1,25 @@
+[package]
+name = "tinyserve"
+version = "0.1.0"
+edition = "2021"
+description = "Dependency-free HTTP inference server with dynamic batching and metrics"
+license = "MIT"
+readme = "README.md"
+keywords = ["inference", "batching", "http-server", "kubernetes"]
+categories = ["web-programming", "algorithms"]
+
+[lib]
+name = "tinyserve"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tinyserve"
+path = "src/main.rs"
+
+[[bin]]
+name = "bench"
+path = "benches/load.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

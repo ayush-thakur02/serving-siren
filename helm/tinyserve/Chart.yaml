@@ -1,0 +1,6 @@
+apiVersion: v2
+name: tinyserve
+description: A dynamic-batching inference server with a toy linear model
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
