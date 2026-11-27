@@ -1,7 +1,7 @@
 replicaCount: 2
 
 image:
-  repository: tinyserve
+  repository: serving-siren
   tag: "0.1.0"
   pullPolicy: IfNotPresent
 

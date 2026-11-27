@@ -5,8 +5,8 @@ use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::{Duration, Instant};
 
-use tinyserve::model::ToyModel;
-use tinyserve::server::{start, ServerConfig};
+use serving_siren::model::ToyModel;
+use serving_siren::server::{start, ServerConfig};
 
 fn main() {
     let model = ToyModel::random(8, 4, 42).unwrap();

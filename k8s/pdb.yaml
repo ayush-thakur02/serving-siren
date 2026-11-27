@@ -1,11 +1,11 @@
 apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
-  name: tinyserve
+  name: serving-siren
   labels:
-    app: tinyserve
+    app: serving-siren
 spec:
   minAvailable: 1
   selector:
     matchLabels:
-      app: tinyserve
+      app: serving-siren

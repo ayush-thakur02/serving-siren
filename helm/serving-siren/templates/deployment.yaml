@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "tinyserve.fullname" . }}
+  name: {{ include "serving-siren.fullname" . }}
   labels:
-    {{- include "tinyserve.labels" . | nindent 4 }}
+    {{- include "serving-siren.labels" . | nindent 4 }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app.kubernetes.io/name: {{ include "tinyserve.name" . }}
+      app.kubernetes.io/name: {{ include "serving-siren.name" . }}
       app.kubernetes.io/instance: {{ .Release.Name }}
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: {{ include "tinyserve.name" . }}
+        app.kubernetes.io/name: {{ include "serving-siren.name" . }}
         app.kubernetes.io/instance: {{ .Release.Name }}
     spec:
       automountServiceAccountToken: false
@@ -24,13 +24,13 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: tinyserve
+        - name: serving-siren
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           args:
             - serve
             - --model
-            - /opt/tinyserve/demo.model
+            - /opt/serving-siren/demo.model
             - --addr
             - 0.0.0.0:8080
             - --max-batch
@@ -62,9 +62,9 @@ spec:
                 - ALL
           volumeMounts:
             - name: model
-              mountPath: /opt/tinyserve
+              mountPath: /opt/serving-siren
               readOnly: true
       volumes:
         - name: model
           configMap:
-            name: {{ include "tinyserve.fullname" . }}-model
+            name: {{ include "serving-siren.fullname" . }}-model

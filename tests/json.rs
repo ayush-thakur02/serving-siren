@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 //! JSON round-trip tests.
 
-use tinyserve::json::JsonValue;
+use serving_siren::json::JsonValue;
 
 #[test]
 fn parses_nested_values() {

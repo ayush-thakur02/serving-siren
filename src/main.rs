@@ -6,9 +6,9 @@ use std::net::SocketAddr;
 use std::path::Path;
 use std::time::Duration;
 
-use tinyserve::model::ToyModel;
-use tinyserve::server::{start, ServerConfig};
-use tinyserve::Result;
+use serving_siren::model::ToyModel;
+use serving_siren::server::{start, ServerConfig};
+use serving_siren::Result;
 
 fn main() {
     if let Err(error) = run() {
@@ -31,7 +31,7 @@ fn run() -> Result<()> {
             print_usage();
             Ok(())
         }
-        other => Err(tinyserve::Error::input(format!(
+        other => Err(serving_siren::Error::input(format!(
             "unknown command {other:?}; run with --help"
         ))),
     }
@@ -40,7 +40,7 @@ fn run() -> Result<()> {
 fn generate_model(options: &HashMap<String, String>) -> Result<()> {
     let path: &String = options
         .get("--out")
-        .ok_or_else(|| tinyserve::Error::input("--out PATH is required"))?;
+        .ok_or_else(|| serving_siren::Error::input("--out PATH is required"))?;
     let input_dim = usize_option(options, "--input-dim", 8)?;
     let output_dim = usize_option(options, "--output-dim", 4)?;
     let seed = u64_option(options, "--seed", 42)?;
@@ -55,7 +55,7 @@ fn generate_model(options: &HashMap<String, String>) -> Result<()> {
 fn serve(options: &HashMap<String, String>) -> Result<()> {
     let model_path: &String = options
         .get("--model")
-        .ok_or_else(|| tinyserve::Error::input("--model PATH is required"))?;
+        .ok_or_else(|| serving_siren::Error::input("--model PATH is required"))?;
     let model = ToyModel::load(Path::new(model_path.as_str()))?;
     let addr_text = options
         .get("--addr")
@@ -63,7 +63,7 @@ fn serve(options: &HashMap<String, String>) -> Result<()> {
         .unwrap_or_else(|| "127.0.0.1:8080".to_string());
     let addr: SocketAddr = addr_text
         .parse()
-        .map_err(|_| tinyserve::Error::input("--addr is not a socket address"))?;
+        .map_err(|_| serving_siren::Error::input("--addr is not a socket address"))?;
     let config = ServerConfig {
         addr,
         max_batch: usize_option(options, "--max-batch", 8)?,
@@ -92,7 +92,7 @@ fn usize_option(options: &HashMap<String, String>, name: &str, default: usize) -
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| tinyserve::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| serving_siren::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -101,7 +101,7 @@ fn u64_option(options: &HashMap<String, String>, name: &str, default: u64) -> Re
     match options.get(name) {
         Some(value) => value
             .parse()
-            .map_err(|_| tinyserve::Error::input(format!("{name} must be an integer"))),
+            .map_err(|_| serving_siren::Error::input(format!("{name} must be an integer"))),
         None => Ok(default),
     }
 }
@@ -109,10 +109,10 @@ fn u64_option(options: &HashMap<String, String>, name: &str, default: u64) -> Re
 fn print_usage() {
     println!(
         "\
-tinyserve — dynamic-batching inference server
+serving-siren — dynamic-batching inference server
 
 USAGE:
-  tinyserve <command> [options]
+  serving-siren <command> [options]
 
 COMMANDS:
   gen-model  Write a deterministic toy linear model

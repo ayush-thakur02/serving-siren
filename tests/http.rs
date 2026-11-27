@@ -3,7 +3,7 @@
 
 use std::io::Cursor;
 
-use tinyserve::http::{read_request, write_response, Response};
+use serving_siren::http::{read_request, write_response, Response};
 
 #[test]
 fn parses_request_with_body() {

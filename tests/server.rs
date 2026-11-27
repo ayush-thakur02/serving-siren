@@ -5,8 +5,8 @@ use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::time::Duration;
 
-use tinyserve::model::ToyModel;
-use tinyserve::server::{start, ServerConfig};
+use serving_siren::model::ToyModel;
+use serving_siren::server::{start, ServerConfig};
 
 fn request(addr: std::net::SocketAddr, payload: &str) -> String {
     let mut stream = TcpStream::connect(addr).unwrap();
@@ -34,7 +34,7 @@ fn serves_health_metrics_and_predictions() {
     assert!(health.ends_with("ok\n"));
 
     let metrics = request(addr, "GET /metrics HTTP/1.1\r\nHost: localhost\r\n\r\n");
-    assert!(metrics.contains("tinyserve_requests_total"));
+    assert!(metrics.contains("serving_siren_requests_total"));
 
     let body = "{\"input\":[1,2,3,4,5,6,7,8]}";
     let prediction = request(
@@ -47,7 +47,7 @@ fn serves_health_metrics_and_predictions() {
     );
     assert!(prediction.starts_with("HTTP/1.1 200"));
     assert!(prediction.contains("\"output\""));
-    assert!(prediction.contains("tinyserve") == false);
+    assert!(prediction.contains("serving-siren") == false);
 
     let missing = request(addr, "GET /missing HTTP/1.1\r\nHost: localhost\r\n\r\n");
     assert!(missing.starts_with("HTTP/1.1 404"));

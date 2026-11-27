@@ -49,24 +49,24 @@ impl Metrics {
 
     pub fn render(&self) -> String {
         format!(
-            "# HELP tinyserve_requests_total HTTP requests received.\n\
-             # TYPE tinyserve_requests_total counter\n\
-             tinyserve_requests_total {}\n\
-             # HELP tinyserve_predictions_total Predictions returned.\n\
-             # TYPE tinyserve_predictions_total counter\n\
-             tinyserve_predictions_total {}\n\
-             # HELP tinyserve_errors_total Request errors.\n\
-             # TYPE tinyserve_errors_total counter\n\
-             tinyserve_errors_total {}\n\
-             # HELP tinyserve_batches_total Batches processed.\n\
-             # TYPE tinyserve_batches_total counter\n\
-             tinyserve_batches_total {}\n\
-             # HELP tinyserve_batched_items_total Items processed in batches.\n\
-             # TYPE tinyserve_batched_items_total counter\n\
-             tinyserve_batched_items_total {}\n\
-             # HELP tinyserve_max_batch Largest observed batch.\n\
-             # TYPE tinyserve_max_batch gauge\n\
-             tinyserve_max_batch {}\n",
+            "# HELP serving_siren_requests_total HTTP requests received.\n\
+             # TYPE serving_siren_requests_total counter\n\
+             serving_siren_requests_total {}\n\
+             # HELP serving_siren_predictions_total Predictions returned.\n\
+             # TYPE serving_siren_predictions_total counter\n\
+             serving_siren_predictions_total {}\n\
+             # HELP serving_siren_errors_total Request errors.\n\
+             # TYPE serving_siren_errors_total counter\n\
+             serving_siren_errors_total {}\n\
+             # HELP serving_siren_batches_total Batches processed.\n\
+             # TYPE serving_siren_batches_total counter\n\
+             serving_siren_batches_total {}\n\
+             # HELP serving_siren_batched_items_total Items processed in batches.\n\
+             # TYPE serving_siren_batched_items_total counter\n\
+             serving_siren_batched_items_total {}\n\
+             # HELP serving_siren_max_batch Largest observed batch.\n\
+             # TYPE serving_siren_max_batch gauge\n\
+             serving_siren_max_batch {}\n",
             self.requests.load(Ordering::Relaxed),
             self.predictions.load(Ordering::Relaxed),
             self.errors.load(Ordering::Relaxed),
@@ -88,7 +88,7 @@ mod tests {
         metrics.inc_predictions(3);
         metrics.record_batch(2);
         let text = metrics.render();
-        assert!(text.contains("tinyserve_requests_total 1"));
-        assert!(text.contains("tinyserve_max_batch 2"));
+        assert!(text.contains("serving_siren_requests_total 1"));
+        assert!(text.contains("serving_siren_max_batch 2"));
     }
 }

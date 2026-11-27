@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "tinyserve.fullname" . }}
+  name: {{ include "serving-siren.fullname" . }}
   labels:
-    {{- include "tinyserve.labels" . | nindent 4 }}
+    {{- include "serving-siren.labels" . | nindent 4 }}
 spec:
   type: {{ .Values.service.type }}
   selector:
-    app.kubernetes.io/name: {{ include "tinyserve.name" . }}
+    app.kubernetes.io/name: {{ include "serving-siren.name" . }}
     app.kubernetes.io/instance: {{ .Release.Name }}
   ports:
     - name: http

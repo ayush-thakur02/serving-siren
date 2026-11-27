@@ -26,9 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Docker build
-        run: docker build -t tinyserve:ci .
+        run: docker build -t serving-siren:ci .
       - name: Helm lint
         run: |
           curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
-          helm lint helm/tinyserve
-          helm template tinyserve helm/tinyserve >/dev/null
+          helm lint helm/serving-siren
+          helm template serving-siren helm/serving-siren >/dev/null

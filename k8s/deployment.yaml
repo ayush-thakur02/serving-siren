@@ -1,18 +1,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: tinyserve
+  name: serving-siren
   labels:
-    app: tinyserve
+    app: serving-siren
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: tinyserve
+      app: serving-siren
   template:
     metadata:
       labels:
-        app: tinyserve
+        app: serving-siren
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -22,13 +22,13 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: tinyserve
-          image: tinyserve:0.1.0
+        - name: serving-siren
+          image: serving-siren:0.1.0
           imagePullPolicy: IfNotPresent
           args:
             - serve
             - --model
-            - /opt/tinyserve/demo.model
+            - /opt/serving-siren/demo.model
             - --addr
             - 0.0.0.0:8080
           ports:
@@ -61,9 +61,9 @@ spec:
                 - ALL
           volumeMounts:
             - name: model
-              mountPath: /opt/tinyserve
+              mountPath: /opt/serving-siren
               readOnly: true
       volumes:
         - name: model
           configMap:
-            name: tinyserve-model
+            name: serving-siren-model

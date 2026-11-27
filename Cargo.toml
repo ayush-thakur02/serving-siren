@@ -1,5 +1,5 @@
 [package]
-name = "tinyserve"
+name = "serving-siren"
 version = "0.1.0"
 edition = "2021"
 description = "Dependency-free HTTP inference server with dynamic batching and metrics"
@@ -9,11 +9,11 @@ keywords = ["inference", "batching", "http-server", "kubernetes"]
 categories = ["web-programming", "algorithms"]
 
 [lib]
-name = "tinyserve"
+name = "serving_siren"
 path = "src/lib.rs"
 
 [[bin]]
-name = "tinyserve"
+name = "serving-siren"
 path = "src/main.rs"
 
 [[bin]]

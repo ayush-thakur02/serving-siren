@@ -1,13 +1,13 @@
-{{- define "tinyserve.name" -}}
+{{- define "serving-siren.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
-{{- define "tinyserve.fullname" -}}
-{{- printf "%s-%s" .Release.Name (include "tinyserve.name" .) | trunc 63 | trimSuffix "-" -}}
+{{- define "serving-siren.fullname" -}}
+{{- printf "%s-%s" .Release.Name (include "serving-siren.name" .) | trunc 63 | trimSuffix "-" -}}
 {{- end -}}
 
-{{- define "tinyserve.labels" -}}
-app.kubernetes.io/name: {{ include "tinyserve.name" . }}
+{{- define "serving-siren.labels" -}}
+app.kubernetes.io/name: {{ include "serving-siren.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}

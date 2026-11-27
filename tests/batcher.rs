@@ -4,9 +4,9 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use tinyserve::batcher::{BatchConfig, Batcher};
-use tinyserve::metrics::Metrics;
-use tinyserve::model::ToyModel;
+use serving_siren::batcher::{BatchConfig, Batcher};
+use serving_siren::metrics::Metrics;
+use serving_siren::model::ToyModel;
 
 #[test]
 fn batches_requests_and_returns_outputs() {
@@ -27,7 +27,7 @@ fn batches_requests_and_returns_outputs() {
     assert_eq!(second.len(), 2);
     assert!(first.iter().all(|value| value.is_finite()));
     let rendered = metrics.render();
-    assert!(rendered.contains("tinyserve_batches_total"));
+    assert!(rendered.contains("serving_siren_batches_total"));
 }
 
 #[test]

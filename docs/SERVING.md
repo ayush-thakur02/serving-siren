@@ -1,4 +1,4 @@
-# tinyserve serving notes
+# serving-siren serving notes
 
 ## 1. Request lifecycle
 

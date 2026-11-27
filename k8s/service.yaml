@@ -1,13 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: tinyserve
+  name: serving-siren
   labels:
-    app: tinyserve
+    app: serving-siren
 spec:
   type: ClusterIP
   selector:
-    app: tinyserve
+    app: serving-siren
   ports:
     - name: http
       port: 80

@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: {{ include "tinyserve.fullname" . }}-model
+  name: {{ include "serving-siren.fullname" . }}-model
   labels:
-    {{- include "tinyserve.labels" . | nindent 4 }}
+    {{- include "serving-siren.labels" . | nindent 4 }}
 data:
   demo.model: |
 {{ .Files.Get "files/demo.model" | indent 4 }}

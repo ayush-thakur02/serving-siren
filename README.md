@@ -1,4 +1,4 @@
-# tinyserve
+# serving-siren
 
 A dependency-free HTTP inference server in Rust with dynamic batching, a toy linear model,
 Prometheus metrics, graceful shutdown, and hardened Docker/Kubernetes/Helm deployment
@@ -88,8 +88,8 @@ $ curl -s -X POST http://127.0.0.1:8080/v1/predict -d '{"input":[1,2,3,4,5,6,7,8
 ## Containers and Kubernetes
 
 ```bash
-docker build -t tinyserve:0.1.0 .
-docker run --rm -p 8080:8080 tinyserve:0.1.0
+docker build -t serving-siren:0.1.0 .
+docker run --rm -p 8080:8080 serving-siren:0.1.0
 docker compose up --build
 ```
 
@@ -102,13 +102,13 @@ kubectl apply -f k8s/
 Helm:
 
 ```bash
-helm lint helm/tinyserve
-helm template tinyserve helm/tinyserve
-helm install tinyserve helm/tinyserve
+helm lint helm/serving-siren
+helm template serving-siren helm/serving-siren
+helm install serving-siren helm/serving-siren
 ```
 
 These commands are documented for a future operator; they were not executed during
-authoring. The image reference in plain manifests is a local `tinyserve:0.1.0`; publish it
+authoring. The image reference in plain manifests is a local `serving-siren:0.1.0`; publish it
 to your registry before applying in a cluster.
 
 Deployment defaults:

@@ -1,5 +1,5 @@
 apiVersion: v2
-name: tinyserve
+name: serving-siren
 description: A dynamic-batching inference server with a toy linear model
 type: application
 version: 0.1.0

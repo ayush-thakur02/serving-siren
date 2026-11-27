@@ -61,7 +61,7 @@ impl ToyModel {
     }
 
     pub fn save(&self, path: &Path) -> Result<()> {
-        let mut text = String::from("tinyserve model v1\n");
+        let mut text = String::from("serving-siren model v1\n");
         text.push_str(&format!("input {}\noutput {}\n", self.input_dim, self.output_dim));
         for value in &self.weights {
             text.push_str(&format!("{value:.9e} "));
@@ -77,7 +77,7 @@ impl ToyModel {
     pub fn load(path: &Path) -> Result<Self> {
         let text = fs::read_to_string(path).map_err(|error| Error::Io(error.to_string()))?;
         let mut lines = text.lines();
-        if lines.next().map(str::trim) != Some("tinyserve model v1") {
+        if lines.next().map(str::trim) != Some("serving-siren model v1") {
             return Err(Error::Format("unrecognized model header".to_string()));
         }
         let input_dim = parse_keyed(lines.next(), "input")?;
